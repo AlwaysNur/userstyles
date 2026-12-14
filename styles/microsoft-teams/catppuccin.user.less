@@ -18,7 +18,8 @@
 @import "https://userstyles.catppuccin.com/lib/lib.less";
 @import "https://raw.githubusercontent.com/catppuccin/userstyles/ae4bc1aca881bfd17f7edd05d4aec539c19a4aa2/lib/fui.less";
 
-@-moz-document domain("teams.microsoft.com"), domain("teams.live.com") {
+@-moz-document domain("teams.cloud.microsoft"), domain("teams.microsoft.com"),
+  domain("teams.live.com") {
   :root {
     @media (prefers-color-scheme: light) {
       #catppuccin(@lightFlavor);
@@ -70,6 +71,61 @@
       background-color: @surface0;
       color: @text;
     }
+    // Older Teams components (Fluent UI Northstar) use hard-coded greys,
+    // e.g. the attach / cloud files menu and attachment cards.
+    .ui-popup__content__content,
+    .ui-menu {
+      background-color: @base !important;
+      color: @text !important;
+    }
+    .ui-popup__content__content {
+      border-color: @surface1 !important;
+    }
+    .ui-menu__item,
+    .ui-menu__itemcontent,
+    .ui-menu__itemicon {
+      color: @text !important;
+    }
+    .ui-menu__item:hover,
+    .ui-menu__item:focus-visible,
+    .ui-menu__itemwrapper:hover {
+      background-color: @surface0 !important;
+    }
+    .ui-attachment {
+      background-color: @surface0 !important;
+      color: @text !important;
+
+      &:hover {
+        background-color: @surface1 !important;
+      }
+    }
+    .ui-attachment__icon,
+    .ui-attachment__body,
+    .ui-attachment__header {
+      color: @text !important;
+    }
+    // Text fields on brand backgrounds (e.g. "Send a quick reply" in message
+    // toasts) use the pressed/selected brand colour, which is a bright accent
+    // here, so only text fields get a dark fill; buttons keep the accent.
+    // Selectors are Griffel's atomic classes for
+    // `background-color: var(--colorBrandBackgroundPressed / Selected /
+    // --colorCompoundBrandBackgroundPressed)` (plain, :hover, :focus,
+    // :focus-within); they are hashes of the declaration, so stable across builds.
+    @brand-field: ~".fsisqsw, .f8w4g0q, .f16jm6cf, .fewj5rs:hover, .f11ht4ay:hover, .f7zhwj8:hover, .f1c1mneu:focus, .f1lkqaok:focus, .f1un5v0z:focus, .f34ve5d:focus-within, .f12nppnh:focus-within, .f604xd5:focus-within";
+    @brand-field-plain: ~".fsisqsw, .f8w4g0q, .f16jm6cf, .fewj5rs, .f11ht4ay, .f7zhwj8, .f1c1mneu, .f1lkqaok, .f1un5v0z, .f34ve5d, .f12nppnh, .f604xd5";
+    :is(@{brand-field}):is(input, textarea, [contenteditable="true"]),
+    :is(@{brand-field}):has(input, textarea, [contenteditable="true"]) {
+      background-color: mix(@accent, @base, 15%) !important;
+      color: @text !important;
+      --colorNeutralForeground1: @text;
+      --colorNeutralForeground4: @subtext0;
+      --colorNeutralForegroundOnBrand: @text;
+    }
+    :is(@{brand-field-plain})::placeholder,
+    :is(@{brand-field-plain}) ::placeholder {
+      color: @subtext0 !important;
+      opacity: 1;
+    }
     .ui-dialog {
       background-color: @mantle;
     }
@@ -83,10 +139,31 @@
       color: var(--colorNeutralForeground1);
     }
     .b {
-    color: @text;
+      color: @text;
     }
     [class^="fui-FluentProvider"] {
       #__fui.base();
+      // Teams-specific tokens not covered by the fui library
+      --colorNeutralBackground7: transparent;
+      --colorNeutralBackground7Hover: @mantle;
+      --colorNeutralBackground7Pressed: @crust;
+      --colorNeutralBackground7Selected: transparent;
+      --colorNeutralBackground8: @base;
+      --colorNeutralBackgroundDisabled2: @base;
+      --colorNeutralBackgroundInvertedHover: @text;
+      --colorNeutralBackgroundInvertedPressed: @text;
+      --colorNeutralBackgroundInvertedSelected: @text;
+      --colorNeutralForeground5: @subtext0;
+      --colorNeutralForeground5Hover: @text;
+      --colorNeutralForeground5Pressed: @text;
+      --colorNeutralForeground5Selected: @text;
+      --colorNeutralStroke4: @surface1;
+      --colorNeutralStroke4Hover: @surface0;
+      --colorNeutralStroke4Pressed: @mantle;
+      --colorNeutralStroke4Selected: @surface1;
+      --colorNeutralStrokeDisabled2: @surface1;
+      --colorTeamsAiInterpreterIconMiddle: mix(@accent, @text, 60%);
+      --colorTeamsAiInterpreterSpeakerStroke: mix(@accent, @text, 60%);
       --colorNeutralBackground1: @mantle;
       --backgroundCanvas: @base;
       --colorAvatar: @accent;
