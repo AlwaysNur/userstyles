@@ -104,6 +104,28 @@
     .ui-attachment__header {
       color: @text !important;
     }
+    // Text fields on brand backgrounds (e.g. "Send a quick reply" in message
+    // toasts) use the pressed/selected brand colour, which is a bright accent
+    // here, so only text fields get a dark fill; buttons keep the accent.
+    // Selectors are Griffel's atomic classes for
+    // `background-color: var(--colorBrandBackgroundPressed / Selected /
+    // --colorCompoundBrandBackgroundPressed)` (plain, :hover, :focus,
+    // :focus-within); they are hashes of the declaration, so stable across builds.
+    @brand-field: ~".fsisqsw, .f8w4g0q, .f16jm6cf, .fewj5rs:hover, .f11ht4ay:hover, .f7zhwj8:hover, .f1c1mneu:focus, .f1lkqaok:focus, .f1un5v0z:focus, .f34ve5d:focus-within, .f12nppnh:focus-within, .f604xd5:focus-within";
+    @brand-field-plain: ~".fsisqsw, .f8w4g0q, .f16jm6cf, .fewj5rs, .f11ht4ay, .f7zhwj8, .f1c1mneu, .f1lkqaok, .f1un5v0z, .f34ve5d, .f12nppnh, .f604xd5";
+    :is(@{brand-field}):is(input, textarea, [contenteditable="true"]),
+    :is(@{brand-field}):has(input, textarea, [contenteditable="true"]) {
+      background-color: mix(@accent, @base, 15%) !important;
+      color: @text !important;
+      --colorNeutralForeground1: @text;
+      --colorNeutralForeground4: @subtext0;
+      --colorNeutralForegroundOnBrand: @text;
+    }
+    :is(@{brand-field-plain})::placeholder,
+    :is(@{brand-field-plain}) ::placeholder {
+      color: @subtext0 !important;
+      opacity: 1;
+    }
     .ui-dialog {
       background-color: @mantle;
     }
